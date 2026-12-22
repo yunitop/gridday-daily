@@ -1,7 +1,1 @@
-# GridDay — ads.txt placeholder.
-# No advertising is enabled yet (see config.js: ADS.enabled = false).
-#
-# When Google AdSense is approved, replace the commented example below with
-# your publisher line and remove the leading "#":
-#
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-8178038610908076, DIRECT, f08c47fec0942fa0
