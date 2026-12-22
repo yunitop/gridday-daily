@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy — GridDay</title>
+  <meta name="description" content="GridDay privacy policy: no accounts, no trackers, no personal information. Puzzle progress is stored only in your browser.">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://gridday-daily.vercel.app/privacy">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('gridday.theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body data-page="privacy">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle data-i18n-aria="theme_toggle" aria-label="Switch light or dark theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.2A8.6 8.6 0 0 1 9.8 3 8.8 8.8 0 1 0 21 14.2Z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+        </button>
+        <select class="lang-select" data-lang-select aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">Korean</option>
+          <option value="ja">Japanese</option>
+        </select>
+        <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="doc">
+    <p class="doc-meta">GridDay · Privacy</p>
+    <h1>Privacy</h1>
+    <p>GridDay is a small set of daily puzzles. It does not ask who you are, and it does not want your data.</p>
+
+    <h2>What we collect</h2>
+    <p>Nothing. GridDay has no accounts, no sign-up, no analytics, no cookies for tracking, and no third-party scripts. There is no server-side database — every page is a static file.</p>
+
+    <h2>What stays on your device</h2>
+    <p>Your puzzle results, streak, statistics and preferences (theme and language) are saved in your own browser using <code>localStorage</code> under keys that start with <code>gridday.</code>. They never leave your device and are not sent to us or anyone else. Clearing site data in your browser deletes them for good.</p>
+
+    <h2>Offline support</h2>
+    <p>If your browser supports service workers, GridDay caches its own pages and files so the puzzles keep working offline. This cache lives only in your browser and contains no personal information.</p>
+
+    <h2>Advertising and payments</h2>
+    <p>GridDay does not show ads today and does not load any ad network. If advertising is enabled in the future, ad providers such as Google AdSense may set cookies or similar identifiers in your browser under their own policies, and this page will be updated before that happens. GridDay+ is a planned one-time purchase; no payment is collected on this site yet.</p>
+
+    <h2>Contact</h2>
+    <p>This site does not publish contact details or collect messages. If you have a question about this policy, use the channel where you found GridDay.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date below.</p>
+    <p class="doc-meta">Last updated: 2026-12-22</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand--footer" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
+        <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
+        <span data-i18n="footer_copy">© 2026 GridDay</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script type="module">
+    import { initChrome } from '/js/core.js';
+    initChrome();
+  </script>
+</body>
+</html>

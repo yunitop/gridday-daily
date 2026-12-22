@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GridDay — Three Tiny Daily Puzzles</title>
+  <meta name="description" content="GridDay is a free daily puzzle set: SumLock, SwapWord and HueStep. Three tiny puzzles, one new set every day, the same for everyone in the world. No account, no trackers.">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://gridday-daily.vercel.app/">
+  <meta property="og:title" content="GridDay — Three Tiny Daily Puzzles">
+  <meta property="og:description" content="SumLock, SwapWord and HueStep — three tiny daily puzzles, the same for everyone in the world.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gridday-daily.vercel.app/">
+  <meta property="og:image" content="https://gridday-daily.vercel.app/og-image.png">
+  <meta property="og:site_name" content="GridDay">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GridDay — Three Tiny Daily Puzzles">
+  <meta name="twitter:description" content="SumLock, SwapWord and HueStep — three tiny daily puzzles, the same for everyone in the world.">
+  <meta name="twitter:image" content="https://gridday-daily.vercel.app/og-image.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('gridday.theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GridDay",
+    "url": "https://gridday-daily.vercel.app/",
+    "description": "Three tiny daily puzzles — SumLock, SwapWord and HueStep — the same for everyone in the world.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to puzzles</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle data-i18n-aria="theme_toggle" aria-label="Switch light or dark theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.2A8.6 8.6 0 0 1 9.8 3 8.8 8.8 0 1 0 21 14.2Z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+        </button>
+        <select class="lang-select" data-lang-select aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">Korean</option>
+          <option value="ja">Japanese</option>
+        </select>
+        <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="hub">
+    <section class="hero">
+      <p class="kicker" data-i18n="hub_kicker">Daily puzzle edition</p>
+      <h1 class="hub-title" data-i18n="hub_title">Three tiny puzzles. One new set every day.</h1>
+      <p class="hub-date" id="hub-date">Tuesday, December 22, 2026</p>
+      <p class="hub-sub" data-i18n="hub_sub">SumLock, SwapWord and HueStep are free, take a few minutes, and are the same for everyone in the world. Finish all three to earn today’s Daily Crown.</p>
+
+      <div class="crown-bar" id="crown-bar" data-crowned="false">
+        <span class="crown-icon" data-crown-icon aria-hidden="true">👑</span>
+        <div class="crown-text">
+          <strong data-crown-title>Today’s Crown</strong>
+          <span data-crown-status>0 of 3 solved</span>
+        </div>
+        <div class="crown-dots" aria-hidden="true">
+          <i data-crown-dot></i><i data-crown-dot></i><i data-crown-dot></i>
+        </div>
+        <div class="crown-streak">
+          <span class="streak-pill" data-streak-pill>Streak · 0 days</span>
+          <span class="streak-best" data-streak-best>Best: 0</span>
+        </div>
+      </div>
+      <p class="countdown" id="hub-countdown">Next puzzle in --:--:--</p>
+    </section>
+
+    <section class="cards" id="game-cards" aria-label="Daily puzzles">
+      <article class="card card--sumlock" data-card="sumlock">
+        <a class="card-link" href="/sumlock">
+          <div class="card-top">
+            <span class="card-no">No. 01</span>
+            <span class="card-meta" data-card-meta>3×3 · Numbers</span>
+          </div>
+          <div class="card-art card-art--sumlock" aria-hidden="true">
+            <span class="mini-tile">2</span><span class="mini-tile is-on">7</span><span class="mini-tile">1</span>
+            <span class="mini-tile is-on">5</span><span class="mini-tile">3</span><span class="mini-tile is-on">4</span>
+            <span class="mini-tile">6</span><span class="mini-tile is-on">1</span><span class="mini-tile">8</span>
+          </div>
+          <h2 class="card-name">SumLock</h2>
+          <p class="card-desc" data-i18n="card_sumlock_desc">Light up number tiles so every row and column hits its target sum.</p>
+          <div class="card-foot">
+            <span class="card-cta" data-card-cta data-i18n="card_play">Play</span>
+            <span class="card-result" data-card-result hidden></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="card card--swapword" data-card="swapword">
+        <a class="card-link" href="/swapword">
+          <div class="card-top">
+            <span class="card-no">No. 02</span>
+            <span class="card-meta" data-card-meta>4 letters · 2 words</span>
+          </div>
+          <div class="card-art card-art--swapword" aria-hidden="true">
+            <span class="mini-letter">S</span><span class="mini-letter is-on">W</span><span class="mini-letter">A</span><span class="mini-letter is-on">P</span>
+            <span class="mini-letter">W</span><span class="mini-letter is-on">O</span><span class="mini-letter">R</span><span class="mini-letter is-on">D</span>
+          </div>
+          <h2 class="card-name">SwapWord</h2>
+          <p class="card-desc" data-i18n="card_swapword_desc">Swap shuffled letter tiles to rebuild two everyday words.</p>
+          <div class="card-foot">
+            <span class="card-cta" data-card-cta data-i18n="card_play">Play</span>
+            <span class="card-result" data-card-result hidden></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="card card--huestep" data-card="huestep">
+        <a class="card-link" href="/huestep">
+          <div class="card-top">
+            <span class="card-no">No. 03</span>
+            <span class="card-meta" data-card-meta>6 tiles · Color</span>
+          </div>
+          <div class="card-art card-art--huestep" aria-hidden="true">
+            <span class="mini-swatch" style="background:#4F46E5"></span>
+            <span class="mini-swatch" style="background:#6d53d6"></span>
+            <span class="mini-swatch" style="background:#8a5fbf"></span>
+            <span class="mini-swatch" style="background:#a76aa8"></span>
+            <span class="mini-swatch" style="background:#c27690"></span>
+            <span class="mini-swatch" style="background:#dd8379"></span>
+            <span class="mini-swatch" style="background:#f89061"></span>
+            <span class="mini-swatch" style="background:#ff9f4a"></span>
+          </div>
+          <h2 class="card-name">HueStep</h2>
+          <p class="card-desc" data-i18n="card_huestep_desc">Swap color tiles until the gradient flows from start to end.</p>
+          <div class="card-foot">
+            <span class="card-cta" data-card-cta data-i18n="card_play">Play</span>
+            <span class="card-result" data-card-result hidden></span>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <section class="hub-actions" aria-label="Today's results">
+      <button type="button" class="btn btn-primary" data-open-share data-i18n="btn_share">Share Result</button>
+      <button type="button" class="btn" data-open-stats data-i18n="btn_stats">Stats</button>
+    </section>
+
+    <section class="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title" data-i18n="practice_title">Practice Mode</h2>
+      <p data-i18n="practice_sub">Want a warm-up? Practice any game — practice rounds never change your daily streak.</p>
+      <div class="practice-pills">
+        <a class="pill" href="/sumlock?practice=1" data-practice-pill="sumlock">Practice SumLock</a>
+        <a class="pill" href="/swapword?practice=1" data-practice-pill="swapword">Practice SwapWord</a>
+        <a class="pill" href="/huestep?practice=1" data-practice-pill="huestep">Practice HueStep</a>
+      </div>
+    </section>
+
+    <section class="plus-banner" aria-labelledby="plus-banner-title">
+      <div class="plus-banner-text">
+        <span class="kicker" data-i18n="btn_plus">GridDay+</span>
+        <h2 id="plus-banner-title" data-i18n="plus_banner_title">Play without ads. Unlock the full archive.</h2>
+        <p data-i18n="plus_banner_sub">One-time $2.99. No subscription, no account.</p>
+      </div>
+      <button type="button" class="btn btn-ink" data-open-plus data-i18n="plus_learn">Learn more</button>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="how_title">How GridDay works</h2>
+      <div class="how-grid">
+        <article class="how-item">
+          <span class="how-no">01</span>
+          <h3 data-i18n="how_1_t">One set a day</h3>
+          <p data-i18n="how_1_d">Every puzzle is built from the UTC date, so everyone gets the same board. A new set arrives at midnight UTC.</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">02</span>
+          <h3 data-i18n="how_2_t">Three different brains</h3>
+          <p data-i18n="how_2_d">Numbers, words and color — about five minutes in total.</p>
+        </article>
+        <article class="how-item">
+          <span class="how-no">03</span>
+          <h3 data-i18n="how_3_t">Keep your streak</h3>
+          <p data-i18n="how_3_d">Finish all three to earn the Daily Crown. Progress is saved only on this device.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand--footer" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
+        <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
+        <span data-i18n="footer_copy">© 2026 GridDay</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

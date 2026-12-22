@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SumLock — GridDay Daily Number Puzzle</title>
+  <meta name="description" content="SumLock is a daily number puzzle by GridDay: light up tiles so every row and column hits its target sum. A 3×3 board on weekdays, 4×4 on weekends. Free, no sign-up.">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="canonical" href="https://gridday-daily.vercel.app/sumlock">
+  <meta property="og:title" content="SumLock — GridDay Daily Number Puzzle">
+  <meta property="og:description" content="Light up number tiles so every row and column hits its target sum.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gridday-daily.vercel.app/sumlock">
+  <meta property="og:image" content="https://gridday-daily.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('gridday.theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body data-page="sumlock" data-game="sumlock">
+  <a class="skip-link" href="#main">Skip to puzzle</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle data-i18n-aria="theme_toggle" aria-label="Switch light or dark theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.2A8.6 8.6 0 0 1 9.8 3 8.8 8.8 0 1 0 21 14.2Z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+        </button>
+        <select class="lang-select" data-lang-select aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">Korean</option>
+          <option value="ja">Japanese</option>
+        </select>
+        <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="game-page">
+    <div class="crumb"><a class="back-link" href="/">← <span data-i18n="back_hub">All puzzles</span></a></div>
+
+    <section class="game-head">
+      <p class="kicker" data-edition>Daily edition · UTC</p>
+      <h1 class="game-title">SumLock</h1>
+      <p class="game-date" data-game-date></p>
+      <p class="game-tagline" data-i18n="sumlock_tagline">Light up tiles so every row and column adds up to its target.</p>
+      <p class="game-size" data-size-label></p>
+    </section>
+
+    <div class="practice-banner" data-practice-banner hidden>
+      <strong data-i18n="practice_badge">Practice · not counted</strong>
+      <span data-i18n="practice_note">Practice rounds don’t count toward your daily streak.</span>
+    </div>
+
+    <section class="hud" aria-label="Game status">
+      <div class="hud-stat"><span class="hud-label" data-i18n="time_label">Time</span><strong class="hud-value" data-timer>00:00</strong></div>
+      <div class="hud-stat"><span class="hud-label" data-i18n="moves_label">Moves</span><strong class="hud-value" data-moves>0</strong></div>
+      <div class="hud-actions">
+        <button type="button" class="btn btn-small" data-hint data-i18n="hint_button">Hint (1)</button>
+        <button type="button" class="btn btn-small btn-ghost" data-new-practice hidden data-i18n="practice_new">New practice puzzle</button>
+      </div>
+    </section>
+
+    <section class="board-area board-area--sumlock" data-board aria-live="polite"></section>
+
+    <section class="result-panel" data-result hidden aria-live="polite"></section>
+
+    <details class="how-card">
+      <summary data-i18n="how_to_play">How to play</summary>
+      <ol>
+        <li data-i18n="sumlock_how_1">Tap a tile to include or drop its number.</li>
+        <li data-i18n="sumlock_how_2">The small number under each target is your current sum.</li>
+        <li data-i18n="sumlock_how_3">Match every row and column target to open the lock.</li>
+      </ol>
+    </details>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand--footer" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
+        <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
+        <span data-i18n="footer_copy">© 2026 GridDay</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/games/sumlock.js"></script>
+</body>
+</html>

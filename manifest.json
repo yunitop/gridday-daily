@@ -1,0 +1,45 @@
+{
+  "name": "GridDay — Three Tiny Daily Puzzles",
+  "short_name": "GridDay",
+  "description": "Three tiny puzzles every day: SumLock, SwapWord and HueStep. The same set for everyone in the world.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    { "name": "SumLock", "short_name": "SumLock", "url": "/sumlock", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "SwapWord", "short_name": "SwapWord", "url": "/swapword", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "HueStep", "short_name": "HueStep", "url": "/huestep", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

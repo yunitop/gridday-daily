@@ -1,0 +1,11 @@
+{
+  "name": "gridday-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GridDay — three tiny daily puzzles (SumLock, SwapWord, HueStep). One shared set every day, 100% static HTML/CSS/ESM JS PWA, zero trackers.",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 4173"
+  }
+}
