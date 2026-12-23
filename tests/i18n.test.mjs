@@ -101,6 +101,6 @@ test('no personal information, contact details or external CDN/tracker requests 
   assert.ok(adsTxt.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).length === 0);
   const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
   assert.match(cfg, /enabled:\s*false/);
-  assert.match(cfg, /CHECKOUT_URL:\s*''/);
+  assert.match(cfg, /CHECKOUT_URL:\s*'https:\/\/goodpicklab\.gumroad\.com\/l\/gridday-plus'/);
   assert.match(cfg, /\$2\.99|2\.99/);
 });

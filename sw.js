@@ -3,7 +3,7 @@
  * Static assets: cache-first, refreshed in the background.
  * Bump CACHE_VERSION when shipping breaking asset changes.
  */
-const CACHE_VERSION = 'gridday-v1';
+const CACHE_VERSION = 'gridday-v2';
 const ASSETS = [
   '/',
   '/index.html',

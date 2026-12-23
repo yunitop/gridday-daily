@@ -48,11 +48,12 @@ Zero personal information: no accounts, no cookies for tracking, no analytics, n
 Progress, stats and preferences live only in the visitor's browser (`localStorage`, keys `gridday.*`).
 See `/privacy`.
 
-## Monetization slots (no fake checkout)
+## Monetization
 
 - **GridDay+** — one-time **$2.99**: no ads + past puzzle archive. Shown as a modal everywhere the
-  `GridDay+` button appears. Paste a checkout link into `CHECKOUT_URL` in `config.js`; while it is empty
-  the button shows a `"Checkout opens soon"` toast.
+  `GridDay+` button appears. `CHECKOUT_URL` in `config.js` points to the live Gumroad product page
+  (`https://goodpicklab.gumroad.com/l/gridday-plus`); if it is ever emptied, the button shows a
+  `"Checkout opens soon"` toast instead. Checkout and receipts are handled by Gumroad.
 - **Ads** — `ADS.enabled = false` by default; every `.ad-slot` shows a subtle “Reserved ad space”
   placeholder and no ad script loads. `ads.txt` is a comment-only placeholder ready for the publisher line.
 
@@ -64,7 +65,7 @@ gridday-daily/
 ├── sumlock.html · swapword.html · huestep.html
 ├── privacy.html
 ├── styles.css                 # Editorial design system, light + dark
-├── config.js                  # siteUrl, CHECKOUT_URL, ADS switches (the only file to edit)
+├── config.js                  # siteUrl, CHECKOUT_URL (live Gumroad link), ADS switches (the only file to edit)
 ├── manifest.json · sw.js · favicon.svg · icon-192.png · icon-512.png · apple-touch-icon.png · og-image.png
 ├── robots.txt · sitemap.xml · ads.txt · vercel.json
 ├── js/

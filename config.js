@@ -2,8 +2,8 @@
  * GridDay site configuration — everything a non-developer might touch lives here.
  *
  * GridDay+ (one-time $2.99: no ads + past puzzle archive):
- *   Paste the checkout / payment link into CHECKOUT_URL.
- *   While it is empty, the GridDay+ buttons show a "Checkout opens soon" toast.
+ *   CHECKOUT_URL is the live Gumroad product page for GridDay+.
+ *   If it is ever emptied, the GridDay+ buttons show a "Checkout opens soon" toast.
  *
  * Ads (only after the site is approved):
  *   1. Set ADS.enabled = true
@@ -17,8 +17,8 @@ window.GRIDDAY_CONFIG = {
   siteName: 'GridDay',
   siteUrl: 'https://gridday-daily.vercel.app',
 
-  // GridDay+ — leave empty to show "Checkout opens soon"
-  CHECKOUT_URL: '',
+  // GridDay+ — live Gumroad checkout page (https://goodpicklab.gumroad.com/l/gridday-plus)
+  CHECKOUT_URL: 'https://goodpicklab.gumroad.com/l/gridday-plus',
 
   ADS: {
     enabled: false,
