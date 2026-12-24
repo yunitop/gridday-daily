@@ -42,6 +42,7 @@
           <option value="ko">Korean</option>
           <option value="ja">Japanese</option>
         </select>
+        <a class="btn btn-small header-archive" href="/archive" data-i18n="nav_archive">Archive</a>
         <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
       </div>
     </div>
@@ -53,23 +54,23 @@
     <p>GridDay is a small set of daily puzzles. It does not ask who you are, and it does not want your data.</p>
 
     <h2>What we collect</h2>
-    <p>Nothing. GridDay has no accounts, no sign-up, no analytics, no cookies for tracking, and no third-party scripts. There is no server-side database — every page is a static file.</p>
+    <p>Nothing ourselves. GridDay has no accounts, no sign-up, no analytics and no server-side database — every page is a static file. Pages load the Google AdSense script to support the free puzzles, so Google may set cookies or similar identifiers in your browser under its own policies.</p>
 
     <h2>What stays on your device</h2>
-    <p>Your puzzle results, streak, statistics and preferences (theme and language) are saved in your own browser using <code>localStorage</code> under keys that start with <code>gridday.</code>. They never leave your device and are not sent to us or anyone else. Clearing site data in your browser deletes them for good.</p>
+    <p>Your puzzle results, streak, statistics, archive results, GridDay+ license state and preferences (theme and language) are saved in your own browser using <code>localStorage</code> under keys that start with <code>gridday.</code>. They are not sent to us. Clearing site data in your browser deletes them for good.</p>
 
     <h2>Offline support</h2>
     <p>If your browser supports service workers, GridDay caches its own pages and files so the puzzles keep working offline. This cache lives only in your browser and contains no personal information.</p>
 
     <h2>Advertising and payments</h2>
-    <p>GridDay does not show ads today and does not load any ad network. If advertising is enabled in the future, ad providers such as Google AdSense may set cookies or similar identifiers in your browser under their own policies, and this page will be updated before that happens. GridDay+ is an optional one-time purchase ($2.99); checkout is handled by Gumroad on its own site under Gumroad's policies, and GridDay never sees or stores your card details.</p>
+    <p>GridDay loads the Google AdSense script so that ads can appear around the free puzzles; Google may set cookies or similar identifiers in your browser under its own policies. GridDay+ is an optional one-time purchase ($2.99); checkout is handled by Gumroad on its own site under Gumroad's policies, and GridDay never sees or stores your card details. When you activate GridDay+ in the app, the license key you enter is sent to Gumroad's license verification API (<code>api.gumroad.com</code>) to confirm the purchase; the key and the verified state are kept only in your browser's localStorage and you can remove them at any time with the Deactivate button.</p>
 
     <h2>Contact</h2>
     <p>This site does not publish contact details or collect messages. If you have a question about this policy, use the channel where you found GridDay.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, the new version will be posted on this page with a new date below.</p>
-    <p class="doc-meta">Last updated: 2026-12-22</p>
+    <p class="doc-meta">Last updated: 2026-12-24</p>
   </main>
 
   <footer class="site-footer">
@@ -80,6 +81,7 @@
       </a>
       <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="/archive" data-i18n="footer_archive">Archive</a>
         <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
         <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
         <span data-i18n="footer_copy">© 2026 GridDay</span>

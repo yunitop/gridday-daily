@@ -309,12 +309,14 @@ export function initChrome() {
     sel.addEventListener('change', () => setLang(sel.value));
   });
 
-  // modal openers are delegated so dynamically rendered buttons (result panels) work too
+  // modal openers are delegated so dynamically rendered buttons (result panels, archive lock) work too
   document.addEventListener('click', (e) => {
-    const opener = e.target.closest?.('[data-open-plus], [data-open-stats], [data-open-share]');
+    const opener = e.target.closest?.('[data-open-plus], [data-open-stats], [data-open-share], [data-open-activate]');
     if (!opener) return;
     e.preventDefault();
-    const kind = opener.hasAttribute('data-open-plus') ? 'openPlusModal' : opener.hasAttribute('data-open-stats') ? 'openStatsModal' : 'openShareModal';
+    const kind = opener.hasAttribute('data-open-plus') ? 'openPlusModal'
+      : opener.hasAttribute('data-open-activate') ? 'openActivateModal'
+      : opener.hasAttribute('data-open-stats') ? 'openStatsModal' : 'openShareModal';
     import('./modals.js').then((m) => m[kind]());
   });
 

@@ -6,7 +6,7 @@
 GridDay is a small, editorial-styled daily puzzle hub in the spirit of the newspaper games pages:
 **three tiny puzzles, one new set every day**, generated from the UTC date so everyone in the world
 gets the same board. Free, no account, no trackers — 100% static HTML / CSS / ES-module JavaScript
-with **zero external requests** (no CDN, no web fonts, no analytics).
+with no CDN, no web fonts and no analytics (the only third-party script is the Google AdSense loader).
 
 | # | Puzzle | What it is | Language |
 |---|--------|------------|----------|
@@ -21,6 +21,9 @@ with **zero external requests** (no CDN, no web fonts, no analytics).
 - **Share Result** — one-tap emoji grid (clipboard with `execCommand` fallback) plus **9:16 story / 1:1 square share card PNGs** drawn on a canvas.
 - **Countdown** to the next puzzle at midnight UTC (`Next puzzle in HH:MM:SS`).
 - **Practice Mode** — unlimited random boards (`?practice=1`); never touches the daily streak or stats.
+- **Archive replay** — any past date plays at `/sumlock?date=YYYY-MM-DD` (same for `swapword` / `huestep`);
+  free visitors can open the 3 most recent days, GridDay+ unlocks all 90. Locked dates show the
+  unlock panel instead of the board.
 
 ```text
 GridDay #2026-12-22 👑
@@ -50,12 +53,23 @@ See `/privacy`.
 
 ## Monetization
 
-- **GridDay+** — one-time **$2.99**: no ads + past puzzle archive. Shown as a modal everywhere the
-  `GridDay+` button appears. `CHECKOUT_URL` in `config.js` points to the live Gumroad product page
-  (`https://goodpicklab.gumroad.com/l/gridday-plus`); if it is ever emptied, the button shows a
-  `"Checkout opens soon"` toast instead. Checkout and receipts are handled by Gumroad.
+- **GridDay+** — one-time **$2.99**: no ads + **Past Puzzle Archive** (`/archive`). Shown as a modal
+  everywhere the `GridDay+` button appears. `CHECKOUT_URL` in `config.js` points to the live Gumroad
+  product page (`https://goodpicklab.gumroad.com/l/gridday-plus`); if it is ever emptied, the button
+  shows a `"Checkout opens soon"` toast instead. Checkout and receipts are handled by Gumroad.
+- **Past Puzzle Archive** — the last **90 past UTC days** (yesterday backwards), each rebuilt with the
+  same deterministic date-seed generator as the daily puzzles, so any date is 100% replayable.
+  Free visitors get the **3 most recent days** and see the rest locked behind a clean upgrade CTA.
+  Archive plays are stored in a separate `localStorage` store (`gridday.archive.v1`), so they never
+  inflate the daily streak, Daily Crown or stats (`gridday.v1`).
+- **License key activation** — GridDay+ is verified in the browser with Gumroad's
+  `POST https://api.gumroad.com/v2/licenses/verify` (`product_id: HH-2SVLxFDaqygRCjpiRow==`,
+  `increment_uses_count=false`). Refunded, chargebacked, disputed or ended/cancelled subscriptions
+  are rejected. The verified state lives in `localStorage` (`gridday.plus.v1`) with a **Deactivate**
+  button; plain `fetch`, no SDK.
 - **Ads** — `ADS.enabled = false` by default; every `.ad-slot` shows a subtle “Reserved ad space”
-  placeholder and no ad script loads. `ads.txt` is a comment-only placeholder ready for the publisher line.
+  placeholder and no ad-unit script loads (the page head carries the Google AdSense site script).
+  `ads.txt` holds the single AdSense publisher line.
 
 ## Project structure
 
@@ -63,6 +77,7 @@ See `/privacy`.
 gridday-daily/
 ├── index.html                 # Hub: crown bar, 3 puzzle cards, practice, GridDay+, how-it-works
 ├── sumlock.html · swapword.html · huestep.html
+├── archive.html               # GridDay+ past puzzle archive + license activation
 ├── privacy.html
 ├── styles.css                 # Editorial design system, light + dark
 ├── config.js                  # siteUrl, CHECKOUT_URL (live Gumroad link), ADS switches (the only file to edit)
@@ -72,7 +87,8 @@ gridday-daily/
 │   ├── core.js                # prefs, i18n binding, modals, toast, countdown, ads, clipboard, SW
 │   ├── i18n.js                # en · ko · ja dictionaries
 │   ├── home.js                # hub controller
-│   ├── modals.js              # Share / Stats / GridDay+ dialogs
+│   ├── archive.js             # archive page controller (list, locks, license status)
+│   ├── modals.js              # Share / Stats / GridDay+ / license activation dialogs
 │   ├── sharecard.js           # 9:16 & 1:1 canvas share cards
 │   ├── puzzle-page.js         # shared timer, result panel, progress commit
 │   ├── games/                 # sumlock.js · swapword.js · huestep.js (page controllers)
@@ -82,8 +98,10 @@ gridday-daily/
 │       ├── swapword.js · words.js  # 183 four-letter + 338 five-letter words with clues
 │       ├── huestep.js         # OKLab gradients, permutation cycles, emoji signature
 │       ├── progress.js        # results, streak, Daily Crown, stats
-│       └── share.js           # emoji grid text builder
-└── tests/                     # node --test (53 tests incl. 365-day solvability simulations)
+│       ├── share.js           # emoji grid text builder
+│       ├── archive.js         # archive dates, free samples, separate archive store
+│       └── license.js         # Gumroad license verify + local GridDay+ state
+└── tests/                     # node --test (64 tests incl. 365-day solvability + archive/license)
 ```
 
 ## Local development

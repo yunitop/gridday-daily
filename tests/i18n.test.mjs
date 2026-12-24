@@ -62,21 +62,36 @@ test('translate() substitutes placeholders, falls back to English, and normalize
 
 test('static pages and English UI sources contain no Hangul at all', () => {
   const files = [
-    'index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'privacy.html',
+    'index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'archive.html', 'privacy.html',
     'config.js', 'manifest.json', 'sw.js',
-    'js/core.js', 'js/home.js', 'js/modals.js', 'js/sharecard.js', 'js/puzzle-page.js',
+    'js/core.js', 'js/home.js', 'js/archive.js', 'js/modals.js', 'js/sharecard.js', 'js/puzzle-page.js',
     'js/games/sumlock.js', 'js/games/swapword.js', 'js/games/huestep.js',
     'js/logic/rng.js', 'js/logic/sumlock.js', 'js/logic/swapword.js', 'js/logic/words.js',
     'js/logic/huestep.js', 'js/logic/progress.js', 'js/logic/share.js',
+    'js/logic/archive.js', 'js/logic/license.js',
   ];
   for (const rel of files) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.ok(!HANGUL.test(text), `${rel} must not contain Hangul`);
   }
   // The <html lang> of every page starts as English.
-  for (const page of ['index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'privacy.html']) {
+  for (const page of ['index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'archive.html', 'privacy.html']) {
     const text = fs.readFileSync(path.join(ROOT, page), 'utf8');
     assert.match(text, /<html lang="en"/, `${page} starts in English`);
+  }
+});
+
+test('archive copy is live (no "coming soon") and archive/license strings exist in every language', () => {
+  assert.ok(!/coming soon/i.test(STRINGS.en.plus_f2_t));
+  assert.ok(!/coming soon/i.test(STRINGS.en.plus_f2_d));
+  for (const key of [
+    'page_title_archive', 'nav_archive', 'btn_archive', 'footer_archive', 'archive_kicker', 'archive_title',
+    'archive_sub', 'archive_badge', 'archive_back', 'archive_result_note', 'archive_lock_title',
+    'archive_status_active', 'archive_status_free_title', 'archive_badge_free', 'archive_badge_locked',
+    'activate_title', 'activate_btn', 'license_deactivate', 'license_err_invalid', 'license_err_refunded',
+    'license_err_subscription', 'license_err_network', 'plus_have_key',
+  ]) {
+    for (const lang of LANGS) assert.ok(STRINGS[lang][key], `${lang}.${key} missing`);
   }
 });
 
@@ -90,17 +105,25 @@ test('no personal information, contact details or external CDN/tracker requests 
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     for (const re of forbidden) assert.ok(!re.test(text), `${rel} must not match ${re}`);
   }
-  // Zero external requests: no CDN, analytics or font links in the HTML.
-  for (const page of ['index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'privacy.html']) {
+  // Zero external requests except the intentional Google AdSense loader (commit 1c5ac07).
+  const pages = ['index.html', 'sumlock.html', 'swapword.html', 'huestep.html', 'archive.html', 'privacy.html'];
+  const ADSENSE_SRC = /^https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-8178038610908076$/;
+  for (const page of pages) {
     const text = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    assert.ok(!/<script[^>]+src="https?:\/\//i.test(text), `${page} loads no external script`);
+    const externalScripts = [...text.matchAll(/<script[^>]+src="([^"]+)"/gi)].map((m) => m[1]).filter((src) => /^https?:\/\//i.test(src));
+    for (const src of externalScripts) {
+      assert.match(src, ADSENSE_SRC, `${page} may only load the AdSense site script (found ${src})`);
+    }
     assert.ok(!/<link[^>]+href="https?:\/\/[^"]*(fonts|cdn|googleapis|gstatic|analytics)/i.test(text), `${page} loads no external fonts or trackers`);
   }
-  // ads.txt is a comment-only placeholder; ads stay off by default.
+  // ads.txt carries only the AdSense publisher line for this site.
   const adsTxt = fs.readFileSync(path.join(ROOT, 'ads.txt'), 'utf8');
-  assert.ok(adsTxt.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).length === 0);
+  const adLines = adsTxt.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#'));
+  assert.ok(adLines.length <= 1, 'ads.txt holds at most the AdSense publisher line');
+  for (const line of adLines) assert.match(line.trim(), /^google\.com, pub-8178038610908076, DIRECT, f08c47fec0942fa0$/);
   const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8');
   assert.match(cfg, /enabled:\s*false/);
   assert.match(cfg, /CHECKOUT_URL:\s*'https:\/\/goodpicklab\.gumroad\.com\/l\/gridday-plus'/);
+  assert.match(cfg, /PLUS_PRODUCT_ID:\s*'HH-2SVLxFDaqygRCjpiRow=='/);
   assert.match(cfg, /\$2\.99|2\.99/);
 });

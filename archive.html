@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Past Puzzle Archive — GridDay</title>
+  <meta name="description" content="GridDay Past Puzzle Archive — replay any past day's SumLock, SwapWord and HueStep. The 3 most recent days are free; GridDay+ unlocks all 90 days.">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="google-adsense-account" content="ca-pub-8178038610908076">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8178038610908076" crossorigin="anonymous"></script>
+  <link rel="canonical" href="https://gridday-daily.vercel.app/archive">
+  <meta property="og:title" content="Past Puzzle Archive — GridDay">
+  <meta property="og:description" content="Replay any past day's SumLock, SwapWord and HueStep from the GridDay archive.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gridday-daily.vercel.app/archive">
+  <meta property="og:image" content="https://gridday-daily.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Past Puzzle Archive — GridDay">
+  <meta name="twitter:description" content="Replay any past day's SumLock, SwapWord and HueStep from the GridDay archive.">
+  <meta name="twitter:image" content="https://gridday-daily.vercel.app/og-image.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('gridday.theme');
+        var theme = stored === 'dark' || stored === 'light' ? stored : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+</head>
+<body data-page="archive">
+  <a class="skip-link" href="#main">Skip to archive</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle data-i18n-aria="theme_toggle" aria-label="Switch light or dark theme" aria-pressed="false">
+          <svg data-icon-moon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.2A8.6 8.6 0 0 1 9.8 3 8.8 8.8 0 1 0 21 14.2Z"/></svg>
+          <svg data-icon-sun viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></g></svg>
+        </button>
+        <select class="lang-select" data-lang-select aria-label="Language">
+          <option value="en">English</option>
+          <option value="ko">Korean</option>
+          <option value="ja">Japanese</option>
+        </select>
+        <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="archive-page">
+    <div class="crumb"><a class="back-link" href="/">← <span data-i18n="back_hub">All puzzles</span></a></div>
+
+    <section class="archive-head">
+      <p class="kicker" data-i18n="archive_kicker">Past puzzle archive</p>
+      <h1 class="archive-title" data-i18n="archive_title">Replay any past day.</h1>
+      <p class="archive-sub" data-i18n="archive_sub">Every past set is rebuilt from its UTC date with the same generator as the daily puzzles. Archive plays are saved separately and never change your daily streak.</p>
+      <p class="archive-count" id="archive-count"></p>
+    </section>
+
+    <section class="archive-status" id="archive-status" aria-live="polite"></section>
+
+    <section class="archive-list" id="archive-list" aria-label="Past puzzle dates"></section>
+
+    <p class="archive-summary" id="archive-summary"></p>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand--footer" href="/" aria-label="GridDay home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">GridDay</span>
+      </a>
+      <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/archive" data-i18n="footer_archive">Archive</a>
+        <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
+        <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
+        <span data-i18n="footer_copy">© 2026 GridDay</span>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script type="module" src="/js/archive.js"></script>
+</body>
+</html>

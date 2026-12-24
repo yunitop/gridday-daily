@@ -3,13 +3,14 @@
 import { t, on, toast, formatDuration } from '../core.js';
 import {
   setupGamePage, createTimer, markStarted, commitSolve, savedResult,
+  commitArchiveSolve, savedArchiveResult,
   showResult, showAlready, randomPracticeDate, formatTimer,
 } from '../puzzle-page.js';
 import {
   generateHuestep, createState, tapHueTile, hueEmojis, textColorOn,
 } from '../logic/huestep.js';
 
-const { gameId, practice, dateKey: todayDateKey } = setupGamePage('huestep');
+const { gameId, practice, archive, dateKey: todayDateKey, locked } = setupGamePage('huestep');
 
 const boardEl = document.querySelector('[data-board]');
 const panel = document.querySelector('[data-result]');
@@ -123,7 +124,7 @@ function onTile(pos) {
   timer.start();
   if (!current.startedMarked) {
     current.startedMarked = true;
-    if (!practice) markStarted(gameId, current.dateKey);
+    if (!practice && !archive) markStarted(gameId, current.dateKey);
   }
   current.state = tapHueTile(current.state, current.puzzle, pos);
   updateBoard();
@@ -131,6 +132,7 @@ function onTile(pos) {
 }
 
 function onAssist() {
+  if (!current) return;
   assist = !assist;
   toast(t(assist ? 'huestep_assist_toast_on' : 'huestep_assist_toast_off'));
   updateBoard();
@@ -148,6 +150,8 @@ function finish(fromPreview) {
   let out = null;
   if (current.preview) {
     result = current.saved;
+  } else if (archive) {
+    out = commitArchiveSolve(gameId, current.dateKey, result);
   } else if (!practice) {
     out = commitSolve(gameId, current.dateKey, result);
   }
@@ -156,12 +160,13 @@ function finish(fromPreview) {
   updateBoard();
   panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-  if (current.preview) {
+  if (current.preview && !archive) {
     showAlready(panel, { gameId, result, onPractice: () => { window.location.href = '/huestep?practice=1'; } });
   } else {
     showResult(panel, {
       gameId,
       practice,
+      archive,
       dateKey: current.dateKey,
       result,
       sub: t('huestep_solved_sub'),
@@ -170,7 +175,7 @@ function finish(fromPreview) {
         [t('moves_label'), String(result.moves)],
         [t('optimal_label'), String(puzzle.optimal)],
       ],
-      crown: out,
+      crown: archive ? null : out,
       onNewPractice: practice ? () => loadPractice() : undefined,
     });
   }
@@ -207,6 +212,30 @@ function loadPractice() {
   renderBoard();
 }
 
+function loadArchive() {
+  const saved = savedArchiveResult(gameId, todayDateKey);
+  const puzzle = generateHuestep(todayDateKey);
+  if (saved) {
+    current = {
+      dateKey: todayDateKey, puzzle,
+      state: { order: Array.from({ length: puzzle.n }, (_, i) => i), selected: null, moves: saved.moves, solved: true },
+      finished: true, preview: true, saved,
+    };
+    if (movesEl) movesEl.textContent = String(saved.moves);
+    if (timerEl) timerEl.textContent = formatTimer(saved.timeSec);
+    renderBoard();
+    finish(true);
+    return;
+  }
+  panel.hidden = true;
+  panel.innerHTML = '';
+  timer.reset();
+  current = { dateKey: todayDateKey, puzzle, state: createState(puzzle) };
+  if (movesEl) movesEl.textContent = '0';
+  if (timerEl) timerEl.textContent = '00:00';
+  renderBoard();
+}
+
 if (assistBtn) assistBtn.addEventListener('click', onAssist);
 document.querySelectorAll('[data-new-practice]').forEach((b) => {
   b.addEventListener('click', (e) => {
@@ -215,7 +244,10 @@ document.querySelectorAll('[data-new-practice]').forEach((b) => {
   });
 });
 
-if (practice) loadPractice();
+if (locked) {
+  // setupGamePage() already shows the archive lock panel with the unlock buttons.
+} else if (practice) loadPractice();
+else if (archive) loadArchive();
 else loadDaily();
 
 on('gridday:lang', () => {
@@ -227,6 +259,7 @@ on('gridday:lang', () => {
 window.__griddayHuestep = {
   get current() { return current; },
   solve() {
+    if (!current) return;
     // Tap-swap positions into sorted order through the real handlers.
     const n = current.puzzle.n;
     for (let i = 0; i < n; i++) {

@@ -65,6 +65,7 @@
           <option value="ko">Korean</option>
           <option value="ja">Japanese</option>
         </select>
+        <a class="btn btn-small header-archive" href="/archive" data-i18n="nav_archive">Archive</a>
         <button type="button" class="btn btn-small btn-ink" data-open-plus data-i18n="btn_plus">GridDay+</button>
       </div>
     </div>
@@ -163,6 +164,16 @@
     <section class="hub-actions" aria-label="Today's results">
       <button type="button" class="btn btn-primary" data-open-share data-i18n="btn_share">Share Result</button>
       <button type="button" class="btn" data-open-stats data-i18n="btn_stats">Stats</button>
+      <a class="btn" href="/archive" data-i18n="btn_archive">Archive</a>
+    </section>
+
+    <section class="archive-teaser" aria-labelledby="archive-teaser-title">
+      <div class="archive-teaser-text">
+        <span class="kicker" data-i18n="archive_kicker">Past puzzle archive</span>
+        <h2 id="archive-teaser-title" data-i18n="archive_teaser_title">Replay any day from the archive.</h2>
+        <p data-i18n="archive_teaser_sub">The last 90 days are rebuilt from their dates. Try the 3 most recent days free — GridDay+ unlocks the full archive.</p>
+      </div>
+      <a class="btn btn-ink" href="/archive" data-i18n="archive_open">Open archive</a>
     </section>
 
     <section class="practice" aria-labelledby="practice-title">
@@ -216,6 +227,7 @@
       </a>
       <p class="footer-note" data-i18n="footer_note">Three small puzzles every day. No account, no trackers — progress stays in your browser.</p>
       <nav class="footer-nav" aria-label="Footer">
+        <a href="/archive" data-i18n="footer_archive">Archive</a>
         <a href="/privacy" data-i18n="footer_privacy">Privacy</a>
         <button type="button" class="link-btn" data-open-plus data-i18n="footer_plus">GridDay+</button>
         <span data-i18n="footer_copy">© 2026 GridDay</span>

@@ -3,13 +3,14 @@
 import { t, on, formatDuration } from '../core.js';
 import {
   setupGamePage, createTimer, markStarted, commitSolve, savedResult,
+  commitArchiveSolve, savedArchiveResult,
   showResult, showAlready, randomPracticeDate, formatTimer,
 } from '../puzzle-page.js';
 import {
   generateSwapword, createState, tapTile, revealClue, swapwordEmojis, meaningLine,
 } from '../logic/swapword.js';
 
-const { gameId, practice, dateKey: todayDateKey } = setupGamePage('swapword');
+const { gameId, practice, archive, dateKey: todayDateKey, locked } = setupGamePage('swapword');
 
 const boardEl = document.querySelector('[data-board]');
 const panel = document.querySelector('[data-result]');
@@ -126,7 +127,7 @@ function onTile(idx) {
   timer.start();
   if (!current.startedMarked) {
     current.startedMarked = true;
-    if (!practice) markStarted(gameId, current.dateKey);
+    if (!practice && !archive) markStarted(gameId, current.dateKey);
   }
   current.state = tapTile(current.state, current.puzzle, idx);
   updateBoard();
@@ -145,6 +146,8 @@ function finish(fromPreview) {
   let out = null;
   if (current.preview) {
     result = current.saved;
+  } else if (archive) {
+    out = commitArchiveSolve(gameId, current.dateKey, result);
   } else if (!practice) {
     out = commitSolve(gameId, current.dateKey, result);
   }
@@ -160,12 +163,13 @@ function finish(fromPreview) {
       <p><strong>${esc(meaningLine(puzzle.words[1]))}</strong></p>
     </div>`;
 
-  if (current.preview) {
+  if (current.preview && !archive) {
     showAlready(panel, { gameId, result, extraHtml: meanings, onPractice: () => { window.location.href = '/swapword?practice=1'; } });
   } else {
     showResult(panel, {
       gameId,
       practice,
+      archive,
       dateKey: current.dateKey,
       result,
       sub: t('swapword_solved_sub'),
@@ -175,7 +179,7 @@ function finish(fromPreview) {
         [t('optimal_label'), String(puzzle.optimal)],
       ],
       extraHtml: meanings,
-      crown: out,
+      crown: archive ? null : out,
       onNewPractice: practice ? () => loadPractice() : undefined,
     });
   }
@@ -212,6 +216,30 @@ function loadPractice() {
   renderBoard();
 }
 
+function loadArchive() {
+  const saved = savedArchiveResult(gameId, todayDateKey);
+  const puzzle = generateSwapword(todayDateKey);
+  if (saved) {
+    current = {
+      dateKey: todayDateKey, puzzle,
+      state: { tiles: puzzle.target.slice(), selected: null, moves: saved.swaps, revealed: [true, true], solved: true },
+      finished: true, preview: true, saved,
+    };
+    if (movesEl) movesEl.textContent = String(saved.swaps);
+    if (timerEl) timerEl.textContent = formatTimer(saved.timeSec);
+    renderBoard();
+    finish(true);
+    return;
+  }
+  panel.hidden = true;
+  panel.innerHTML = '';
+  timer.reset();
+  current = { dateKey: todayDateKey, puzzle, state: createState(puzzle) };
+  if (movesEl) movesEl.textContent = '0';
+  if (timerEl) timerEl.textContent = '00:00';
+  renderBoard();
+}
+
 document.querySelectorAll('[data-new-practice]').forEach((b) => {
   b.addEventListener('click', (e) => {
     e.preventDefault();
@@ -219,7 +247,10 @@ document.querySelectorAll('[data-new-practice]').forEach((b) => {
   });
 });
 
-if (practice) loadPractice();
+if (locked) {
+  // setupGamePage() already shows the archive lock panel with the unlock buttons.
+} else if (practice) loadPractice();
+else if (archive) loadArchive();
 else loadDaily();
 
 on('gridday:lang', () => {
@@ -231,6 +262,7 @@ on('gridday:lang', () => {
 window.__griddaySwapword = {
   get current() { return current; },
   solve() {
+    if (!current) return;
     // Greedy: for each position, tap it and the matching tile to its right.
     const { puzzle } = current;
     const L = puzzle.length;

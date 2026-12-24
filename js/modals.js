@@ -1,10 +1,14 @@
-// GridDay modals — Share Result, Stats, GridDay+ (all built once, then filled on open).
+// GridDay modals — Share Result, Stats, GridDay+ and license activation (built once, then filled on open).
 
-import { config, t, toast, openModal, closeModal, copyText, storage, applyStatic, formatDuration, todayKey, formatCountdown } from './core.js';
+import { config, t, toast, openModal, closeModal, copyText, storage, applyStatic, formatDuration, todayKey, formatCountdown, emit } from './core.js';
 import { loadState, getStats, GAME_IDS } from './logic/progress.js';
 import { buildShareText, GAME_META } from './logic/share.js';
 import { drawShareCard, downloadShareCard, shareCardDataUrl } from './sharecard.js';
 import { msUntilNextUTC } from './logic/rng.js';
+import {
+  PLUS_PRODUCT_ID, VERIFY_URL, loadLicense, saveLicense, clearLicense,
+  maskLicenseKey, verifyGriddayPlusKey, licenseErrorKey,
+} from './logic/license.js';
 
 let built = false;
 let shareRatio = '916';
@@ -17,6 +21,31 @@ function el(html) {
   const tpl = document.createElement('template');
   tpl.innerHTML = html.trim();
   return tpl.content.firstElementChild;
+}
+
+function plusProductId() {
+  return config.PLUS_PRODUCT_ID || PLUS_PRODUCT_ID;
+}
+
+export function deactivatePlus(silent = false) {
+  clearLicense(storage);
+  emit('gridday:plus', { active: false });
+  if (!silent) toast(t('license_deactivated'));
+}
+
+function refreshPlusModal() {
+  const plus = document.getElementById('modal-plus');
+  if (!plus) return;
+  const license = loadLicense(storage);
+  const status = plus.querySelector('#plus-license-status');
+  const cta = plus.querySelector('#plus-cta');
+  const deactivate = plus.querySelector('#plus-deactivate');
+  if (status) {
+    status.hidden = !license.active;
+    status.textContent = license.active ? t('plus_active_note', { key: maskLicenseKey(license.key) }) : '';
+  }
+  if (cta) cta.textContent = license.active ? t('plus_active_cta') : t('plus_cta');
+  if (deactivate) deactivate.hidden = !license.active;
 }
 
 function ensureModals() {
@@ -66,7 +95,34 @@ function ensureModals() {
           <li><span class="plus-ico" aria-hidden="true">✦</span><div><strong data-i18n="plus_f3_t"></strong><span data-i18n="plus_f3_d"></span></div></li>
         </ul>
         <button type="button" class="btn btn-primary btn-block" id="plus-cta" data-i18n="plus_cta">Get GridDay+ — $2.99</button>
+        <p class="plus-license-line"><span id="plus-license-status" hidden></span></p>
+        <div class="plus-license-actions">
+          <button type="button" class="link-btn" id="plus-activate-link" data-i18n="plus_have_key">Already bought? Enter your license key</button>
+          <button type="button" class="link-btn" id="plus-deactivate" data-i18n="license_deactivate" hidden>Deactivate</button>
+        </div>
         <p class="plus-note" data-i18n="plus_note"></p>
+      </div>
+    </div>`);
+
+  // ---------- Activate GridDay+ license ----------
+  const activate = el(`
+    <div class="modal" id="modal-activate" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="activate-title">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel modal-panel--activate" role="document">
+        <button type="button" class="modal-close" data-close-modal data-i18n-aria="modal_close" aria-label="Close">×</button>
+        <span class="kicker" data-i18n="btn_plus">GridDay+</span>
+        <h2 id="activate-title" class="modal-title" data-i18n="activate_title">Activate GridDay+</h2>
+        <p class="modal-sub" data-i18n="activate_sub">Enter the license key from your Gumroad receipt to unlock the full archive on this device.</p>
+        <form id="activate-form" class="activate-form" novalidate autocomplete="off">
+          <label class="sr-only" for="activate-key-input" data-i18n="activate_label">License key</label>
+          <input id="activate-key-input" name="licenseKey" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="80" data-i18n-placeholder="activate_placeholder" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX">
+          <button type="submit" class="btn btn-primary btn-block" id="activate-submit" data-i18n="activate_btn">Activate</button>
+        </form>
+        <p class="activate-msg" id="activate-msg" role="status" aria-live="polite"></p>
+        <div class="activate-foot">
+          <button type="button" class="link-btn" id="activate-deactivate" data-i18n="license_deactivate" hidden>Deactivate</button>
+          <a class="link-btn" id="activate-buy" href="#" target="_blank" rel="noopener" data-i18n="plus_cta">Get GridDay+ — $2.99</a>
+        </div>
       </div>
     </div>`);
 
@@ -81,7 +137,7 @@ function ensureModals() {
       </div>
     </div>`);
 
-  document.body.append(share, plus, stats);
+  document.body.append(share, plus, activate, stats);
 
   // ---- Share wiring ----
   const shareText = share.querySelector('#share-text');
@@ -127,18 +183,97 @@ function ensureModals() {
 
   // ---- Plus wiring ----
   plus.querySelector('#plus-cta').addEventListener('click', () => {
+    if (loadLicense(storage).active) {
+      closeModal('modal-plus');
+      window.location.href = '/archive';
+      return;
+    }
     if (config.CHECKOUT_URL) {
       window.location.href = config.CHECKOUT_URL;
     } else {
       toast(t('toast_soon'));
     }
   });
+  plus.querySelector('#plus-activate-link').addEventListener('click', () => {
+    closeModal('modal-plus');
+    openActivateModal();
+  });
+  plus.querySelector('#plus-deactivate').addEventListener('click', () => {
+    deactivatePlus();
+    refreshPlusModal();
+  });
+
+  // ---- Activation wiring ----
+  const form = activate.querySelector('#activate-form');
+  const input = activate.querySelector('#activate-key-input');
+  const submit = activate.querySelector('#activate-submit');
+  const msg = activate.querySelector('#activate-msg');
+  const deact = activate.querySelector('#activate-deactivate');
+  const buy = activate.querySelector('#activate-buy');
+
+  const setMsg = (text, kind = '') => {
+    msg.textContent = text || '';
+    msg.dataset.kind = kind;
+  };
+
+  const refreshActivateModal = () => {
+    const license = loadLicense(storage);
+    deact.hidden = !license.active;
+    buy.href = config.CHECKOUT_URL || '#';
+    if (license.active) {
+      setMsg(t('license_active_status', { key: maskLicenseKey(license.key) }), 'ok');
+      submit.disabled = true;
+    } else {
+      submit.disabled = false;
+    }
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const key = input.value.trim();
+    if (!key) {
+      setMsg(t('license_err_empty'), 'error');
+      input.focus();
+      return;
+    }
+    submit.disabled = true;
+    setMsg(t('license_checking'), 'pending');
+    const result = await verifyGriddayPlusKey(key, {
+      productIds: [plusProductId()],
+      verifyUrl: config.PLUS_VERIFY_URL || VERIFY_URL,
+    });
+    if (result.ok) {
+      saveLicense(storage, result.license);
+      input.value = '';
+      setMsg(t('license_success'), 'ok');
+      toast(t('license_success'));
+      emit('gridday:plus', { active: true, license: result.license });
+      closeModal('modal-activate');
+      return;
+    }
+    submit.disabled = false;
+    setMsg(t(licenseErrorKey(result.code)), 'error');
+  });
+
+  deact.addEventListener('click', () => {
+    deactivatePlus();
+    refreshActivateModal();
+    setMsg('', '');
+  });
 
   window.addEventListener('gridday:lang', () => {
     applyStatic(document);
     if (!stats.hidden) renderStats();
     if (!share.hidden) renderSharePreview();
+    if (!plus.hidden) refreshPlusModal();
   });
+  window.addEventListener('gridday:plus', () => {
+    if (!plus.hidden) refreshPlusModal();
+    if (!activate.hidden) refreshActivateModal();
+  });
+
+  activate._refresh = refreshActivateModal;
+  plus._refresh = refreshPlusModal;
 }
 
 function renderStats() {
@@ -206,7 +341,17 @@ export function openPlusModal() {
   ensureModals();
   const plus = document.getElementById('modal-plus');
   applyStatic(plus);
+  plus._refresh?.();
   openModal('modal-plus');
+}
+
+export function openActivateModal() {
+  ensureModals();
+  const activate = document.getElementById('modal-activate');
+  applyStatic(activate);
+  activate._refresh?.();
+  openModal('modal-activate');
+  activate.querySelector('#activate-key-input')?.focus({ preventScroll: true });
 }
 
 export function openStatsModal() {
